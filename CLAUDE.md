@@ -14,7 +14,8 @@ Personal portfolio site for a full-stack developer. Single-page React app with s
 - `npm run build`: TypeScript check + Vite production build
 - `npm run lint`: ESLint across all files
 - `npm run preview`: preview the production build locally
-- `npm run deploy`: build and deploy to GitHub Pages via gh-pages
+- `npm run cv`: build `public/files/Resume_PetarK.pdf` from `cv/resume.md` + `cv/style.css` (`scripts/build-cv.mjs`: marked → in-memory HTML → PDF via installed Edge/Chrome through playwright-core). Keep the CV plain and ATS-friendly: one column, Arial, black text, no decoration, one A4 page
+- `npm run deploy`: rebuild the CV, build the site and deploy to GitHub Pages via gh-pages
 
 ## Architecture
 

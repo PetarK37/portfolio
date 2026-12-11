@@ -1,0 +1,44 @@
+/* Plain, ATS-friendly CV: one column, system font, black text, no decoration. */
+
+@page {
+  size: A4;
+  margin: 13mm 16mm;
+}
+
+* { margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10pt;
+  line-height: 1.35;
+  color: #000;
+}
+
+a { color: inherit; text-decoration: none; }
+
+h1 { font-size: 20pt; }
+
+h2 {
+  font-size: 12pt;
+  text-transform: uppercase;
+  margin: 10pt 0 4pt;
+  padding-bottom: 2pt;
+  border-bottom: 0.75pt solid #000;
+}
+
+h3 {
+  font-size: 10pt;
+  margin-top: 7pt;
+}
+
+p { margin-top: 3pt; }
+
+ul {
+  margin-top: 3pt;
+  padding-left: 14pt;
+}
+
+li { margin-top: 2pt; }
+
+li, h3 { break-inside: avoid; }
+h3 { break-after: avoid; }
