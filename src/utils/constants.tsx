@@ -8,7 +8,7 @@ export interface Skill {
     category: string;
 }
 
-export const SKILL_CATEGORIES = ["Languages", "Frontend", "Backend", "Databases", "Tools & APIs"] as const;
+export const SKILL_CATEGORIES = ["Languages", "Frontend", "Backend", "Databases", "AI & Tools"] as const;
 
 export const SKILLS: Array<Skill> = [
     // Languages
@@ -36,21 +36,30 @@ export const SKILLS: Array<Skill> = [
     { id: "postgre", name: "PostgreSQL", icon: <Icon icon={'skill-icons:postgresql-dark'} className="text-xl md:text-2xl" />, category: "Databases" },
     { id: "mysql", name: "MySQL", icon: <Icon icon={'skill-icons:mysql-light'} className="text-xl md:text-2xl" />, category: "Databases" },
     { id: "mssql", name: "MS SQL Server", icon: <Icon icon={'devicon:microsoftsqlserver'} className="text-xl md:text-2xl" />, category: "Databases" },
+    { id: "mongodb", name: "MongoDB", icon: <Icon icon={'skill-icons:mongodb'} className="text-xl md:text-2xl" />, category: "Databases" },
     { id: "redis", name: "Redis", icon: <Icon icon={'skill-icons:redis-dark'} className="text-xl md:text-2xl" />, category: "Databases" },
 
-    // Tools & APIs
-    { id: "docker", name: "Docker", icon: <Icon icon={'skill-icons:docker'} className="text-xl md:text-2xl" />, category: "Tools & APIs" },
-    { id: "github", name: "GitHub", icon: <Icon icon={'skill-icons:github-dark'} className="text-xl md:text-2xl" />, category: "Tools & APIs" },
-    { id: "git", name: "Git", icon: <Icon icon={'skill-icons:git'} className="text-xl md:text-2xl" />, category: "Tools & APIs" },
-    { id: "selenium", name: "Selenium", icon: <Icon icon={'skill-icons:selenium'} className="text-xl md:text-2xl" />, category: "Tools & APIs" },
-    { id: "openai", name: "OpenAI API", icon: <Icon icon={'simple-icons:openai'} className="text-xl md:text-2xl bg-[#0ea882] rounded-md p-0.5 text-white" />, category: "Tools & APIs" },
-    { id: "claude", name: "Claude Code", icon: <Icon icon={'simple-icons:anthropic'} className="text-xl md:text-2xl" />, category: "Tools & APIs" },
+    // AI & Tools
+    { id: "llm", name: "LLMs / RAG", icon: <Icon icon={'mdi:brain'} className="text-xl md:text-2xl" />, category: "AI & Tools" },
+    { id: "vectordb", name: "Vector DBs", icon: <Icon icon={'mdi:vector-polyline'} className="text-xl md:text-2xl" />, category: "AI & Tools" },
+    { id: "docker", name: "Docker", icon: <Icon icon={'skill-icons:docker'} className="text-xl md:text-2xl" />, category: "AI & Tools" },
+    { id: "github", name: "GitHub", icon: <Icon icon={'skill-icons:github-dark'} className="text-xl md:text-2xl" />, category: "AI & Tools" },
+    { id: "git", name: "Git", icon: <Icon icon={'skill-icons:git'} className="text-xl md:text-2xl" />, category: "AI & Tools" },
+    { id: "selenium", name: "Selenium", icon: <Icon icon={'skill-icons:selenium'} className="text-xl md:text-2xl" />, category: "AI & Tools" },
+    { id: "openai", name: "OpenAI API", icon: <Icon icon={'simple-icons:openai'} className="text-xl md:text-2xl" />, category: "AI & Tools" },
+    { id: "claude", name: "Claude Code", icon: <Icon icon={'simple-icons:anthropic'} className="text-xl md:text-2xl" />, category: "AI & Tools" },
 ];
 
 export const NAV_ITEMS = [
-    { id: "about", label: "About", offset: 0 },
-    { id: "skills", label: "Skills", offset: 0 },
-    { id: "experience", label: "Experience", offset: 0 },
-    { id: "projects", label: "Projects", offset: 0 },
-    { id: "contact", label: "Contact", offset: 0 },
+    { id: "about", label: "About" },
+    { id: "skills", label: "Skills" },
+    { id: "experience", label: "Experience" },
+    { id: "projects", label: "Projects" },
+    { id: "contact", label: "Contact" },
 ];
+
+// Height of the sticky navbar, used as scroll offset
+export const NAV_OFFSET = -72;
+
+export const EMAIL = "petar.komordzic@gmail.com";
+export const CV_PATH = "/files/Resume_PetarK.pdf";

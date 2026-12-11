@@ -20,7 +20,7 @@ interface ThemeProviderProps {
 
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    return (localStorage.getItem('theme') as 'light' | 'dark') || 'dark';
+    return (localStorage.getItem('theme') as 'light' | 'dark') || 'light';
   });
 
   useEffect(() => {

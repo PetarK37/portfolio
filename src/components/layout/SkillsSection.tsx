@@ -1,64 +1,33 @@
 import { motion } from "framer-motion";
 import { SKILLS, SKILL_CATEGORIES } from "../../utils/constants";
-import SectionHeading from "../ui/SectionHeading";
-import SpotlightCard from "../ui/SpotlightCard";
-import { fadeUp, staggerContainer } from "../../utils/motion";
-
-// Map categories to grid spans for asymmetric bento layout
-const categorySpans: Record<string, string> = {
-  Languages: "md:col-span-2 md:row-span-2",
-  Frontend: "md:col-span-1",
-  Backend: "md:col-span-1",
-  Databases: "md:col-span-1",
-  "Tools & APIs": "md:col-span-2",
-};
+import SectionLabel from "../ui/SectionLabel";
+import Card from "../ui/Card";
+import { fadeUp, inViewProps } from "../../utils/motion";
 
 function SkillsSection() {
   return (
-    <section
-      className="px-6 md:px-12 lg:px-16 py-32 lg:py-40 max-w-content w-full"
-      id="skills"
-    >
-      <SectionHeading
-        title="Skills"
-        subtitle="Technologies I've worked with the most."
-      />
+    <section id="skills" className="mx-auto w-full max-w-content px-6 py-16 md:py-20">
+      <SectionLabel index="02" name="skills" title="My toolbox" subtitle="The stuff I reach for most often." />
 
-      <motion.div
-        className="grid grid-cols-1 md:grid-cols-3 gap-4"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-60px" }}
-        variants={staggerContainer(0.1)}
-      >
-        {SKILL_CATEGORIES.map((category) => {
-          const skills = SKILLS.filter((s) => s.category === category);
-          return (
-            <motion.div
-              key={category}
-              className={categorySpans[category] || ""}
-              variants={fadeUp}
-            >
-              <SpotlightCard className="p-6 lg:p-8 h-full">
-                <h3 className="text-xs font-mono uppercase tracking-widest text-accent mb-5">
-                  {category}
-                </h3>
-                <div className="flex flex-wrap gap-3">
-                  {skills.map((s) => (
-                    <motion.div
-                      key={s.id}
-                      className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-background/50 transition-all duration-300 ease-out-expo"
-                      whileHover={{ y: -2 }}
-                    >
-                      {s.icon}
-                      <span className="text-sm font-medium">{s.name}</span>
-                    </motion.div>
-                  ))}
-                </div>
-              </SpotlightCard>
-            </motion.div>
-          );
-        })}
+      <motion.div variants={fadeUp} {...inViewProps}>
+        <Card className="divide-y divide-border px-6 md:px-8">
+          {SKILL_CATEGORIES.map((category) => (
+            <div key={category} className="grid grid-cols-1 gap-3 py-5 md:grid-cols-[160px_1fr] md:items-center md:gap-8">
+              <h3 className="font-mono text-xs uppercase tracking-widest text-text-secondary">{category}</h3>
+              <div className="flex flex-wrap gap-2">
+                {SKILLS.filter((s) => s.category === category).map((s) => (
+                  <span
+                    key={s.id}
+                    className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-3 py-1.5 text-sm font-medium"
+                  >
+                    {s.icon}
+                    {s.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </Card>
       </motion.div>
     </section>
   );

@@ -7,14 +7,14 @@ import SkillsSection from "../components/layout/SkillsSection";
 
 function MainSection() {
   return (
-    <div className="flex items-center justify-center flex-col w-full max-w-content mx-auto">
+    <main className="w-full">
       <HeroSection />
       <AboutSection />
       <SkillsSection />
       <ExperienceSection />
       <ProjectsSection />
       <ContactSection />
-    </div>
+    </main>
   );
 }
 
